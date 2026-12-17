@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F5ED">
+  <meta name="description" content="Acompáñanos a la Primera Comunión de Florencia — domingo 27 de diciembre de 2026.">
+  <title>Florencia | Mi Primera Comunión</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/retrato-florencia.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+
+<body class="is-locked">
+
+  <!-- ═══════════════════ 00 · SOBRE DE APERTURA ═══════════════════ -->
+  <div class="envelope-screen" id="envelopeScreen" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
+    <p class="envelope-screen__eyebrow" data-anim>Hay una invitación para ti</p>
+
+    <div class="envelope" id="envelope" aria-hidden="true">
+      <div class="envelope__card">
+        <svg class="envelope__card-cross" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M12 2v28M4 10h16"/>
+        </svg>
+        <p class="envelope__card-script">Primera Comunión</p>
+        <span class="envelope__card-rule"></span>
+      </div>
+      <div class="envelope__body"></div>
+      <div class="envelope__flap"></div>
+      <div class="envelope__seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F8F5ED" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 5v14M7 10h10"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="envelope-screen__cta" data-anim>
+      <span class="envelope-screen__pulse"></span>
+      Toca para abrir
+    </p>
+  </div>
+
+  <!-- ═══════════════════ CONTENIDO ═══════════════════ -->
+  <main>
+
+    <!-- ─────────── 01 · PORTADA ─────────── -->
+    <section class="cover">
+      <div class="cover__glow" aria-hidden="true"></div>
+      <div class="cover__grain" aria-hidden="true"></div>
+
+      <div class="cover__sparkles" aria-hidden="true">
+        <span style="left:12%;top:26%;width:7px;height:7px;animation-delay:0s"></span>
+        <span style="left:30%;top:14%;width:9px;height:9px;animation-delay:.9s"></span>
+        <span style="left:50%;top:9%;width:11px;height:11px;animation-delay:1.7s"></span>
+        <span style="left:70%;top:14%;width:9px;height:9px;animation-delay:.5s"></span>
+        <span style="left:88%;top:26%;width:7px;height:7px;animation-delay:2.3s"></span>
+      </div>
+
+      <div class="cover__inner">
+
+        <div class="cover__ornament" data-stage="1">
+          <span class="cover__halo" aria-hidden="true"></span>
+          <svg class="cover__cross" viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <path d="M20 6v44M9 18h22"/>
+            <path d="M20 6c-1.6 1.8-1.6 3.6 0 5.4M20 50c1.6-1.8 1.6-3.6 0-5.4" stroke-width="1"/>
+            <circle cx="20" cy="18" r="2.2" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <p class="cover__eyebrow" data-stage="2" id="coverEyebrow">Mi Primera Comunión</p>
+
+        <h1 class="cover__name cover__name--solo" id="coverName" data-stage="3">Florencia</h1>
+
+        <p class="cover__script" data-stage="4">una celebración de fe y amor</p>
+
+        <figure class="portrait" data-stage="5">
+          <div class="portrait__arch">
+            <div class="portrait__photo">
+              <img src="assets/img/retrato-florencia.jpg" alt="Florencia, nuestra princesa de Dios" fetchpriority="high">
+            </div>
+            <span class="portrait__frame" aria-hidden="true"></span>
+          </div>
+          <figcaption class="portrait__caption">Nuestra princesa de Dios</figcaption>
+        </figure>
+
+        <p class="cover__date" id="coverDate" data-stage="6">
+          <span class="cover__date-rule" aria-hidden="true"></span>
+          Domingo · 27 · Diciembre · 2026
+          <span class="cover__date-rule" aria-hidden="true"></span>
+        </p>
+
+        <div class="scroll-cue" data-stage="7" aria-hidden="true">
+          <span>desliza</span>
+          <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <path d="M1 1l7 7 7-7"/>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────── 02 · MENSAJE ─────────── -->
+    <section class="section" data-reveal>
+      <div class="section__inner section__inner--narrow">
+        <p class="section__eyebrow">Un mensaje</p>
+        <span class="section__ornament" aria-hidden="true">✦</span>
+
+        <blockquote class="quote">
+          <p>“Hoy abro mi corazón a una presencia que me habita, me guía, me da fuerza y me invita a ser una mejor persona en el mundo.”</p>
+          <cite>Florencia</cite>
+        </blockquote>
+
+        <div class="section__divider" aria-hidden="true"></div>
+
+        <p class="section__text">
+          Con la bendición de Dios y el amor de nuestra familia, te invitamos a
+          acompañarnos en este día tan especial.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────── 03 · FECHA Y CALENDARIO ─────────── -->
+    <section class="section section--champagne" data-reveal>
+      <div class="section__inner">
+        <p class="section__eyebrow">La fecha</p>
+        <h2 class="section__title" id="calendarMonth">Diciembre 2026</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+
+        <div class="calendar" id="calendar" aria-label="Calendario de diciembre de 2026">
+          <div class="calendar__head">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div class="calendar__grid" id="calendarGrid"></div>
+        </div>
+
+        <p class="event-line">
+          <span class="event-line__day">27</span>
+          <span class="event-line__meta">
+            <strong>Domingo · Diciembre · 2026</strong>
+            <span>Ceremonia 12:00 M.</span>
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────── 04 · CUENTA REGRESIVA ─────────── -->
+    <section class="section" data-reveal>
+      <div class="section__inner">
+        <p class="section__eyebrow">Cuenta regresiva</p>
+        <h2 class="section__title">Falta muy poco</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+
+        <div class="countdown" id="countdown">
+          <div class="countdown__unit">
+            <span class="countdown__num" data-days>00</span>
+            <span class="countdown__label">Días</span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__num" data-hours>00</span>
+            <span class="countdown__label">Horas</span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__num" data-minutes>00</span>
+            <span class="countdown__label">Minutos</span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__num" data-seconds>00</span>
+            <span class="countdown__label">Segundos</span>
+          </div>
+        </div>
+
+        <p class="section__script">nos vemos el domingo 27 de diciembre</p>
+      </div>
+    </section>
+
+    <!-- ─────────── 05 · CEREMONIA ─────────── -->
+    <section class="section section--champagne" data-reveal>
+      <div class="section__inner section__inner--narrow">
+        <p class="section__eyebrow">La ceremonia</p>
+        <h2 class="section__title">Capilla del Orfanato</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+
+        <div class="place-card">
+          <svg class="place-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v6M9 4h6M12 8v5M6 22V11l6-4 6 4v11M9 22v-5h6v5"/>
+          </svg>
+          <p class="place-card__time">12:00 M. · Mediodía</p>
+          <p class="place-card__date">Domingo 27 de diciembre de 2026</p>
+          <a class="btn btn--outline" id="mapCeremony"
+             href="https://www.google.com/maps/search/?api=1&amp;query=Capilla%20del%20Orfanato"
+             target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── 06 · RECEPCIÓN ─────────── -->
+    <section class="section" data-reveal>
+      <div class="section__inner section__inner--narrow">
+        <p class="section__eyebrow">Después de la ceremonia</p>
+        <h2 class="section__title">Presenza / Vista Hermosa</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+
+        <div class="place-card">
+          <svg class="place-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.6"/>
+          </svg>
+          <p class="place-card__time">Reunión 3:00 P.M.</p>
+          <p class="place-card__date">Te esperamos para compartir y celebrar</p>
+          <a class="btn btn--outline" id="mapReception"
+             href="https://www.google.com/maps/search/?api=1&amp;query=Presenza%20Vista%20Hermosa"
+             target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── 07 · CÓDIGO DE VESTIMENTA ─────────── -->
+    <section class="section section--champagne" data-reveal>
+      <div class="section__inner section__inner--narrow">
+        <p class="section__eyebrow">Código de vestimenta</p>
+        <h2 class="section__title">Elegancia con luz</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+
+        <p class="section__text">
+          Nos encantará verte. Para armonizar con la celebración, recomendamos
+          tonos marfil, champagne y dorado.
+        </p>
+
+        <div class="swatches" aria-label="Paleta recomendada">
+          <span class="swatch" style="background:#F8F5ED" title="Marfil"></span>
+          <span class="swatch" style="background:#E9DFC9" title="Champagne"></span>
+          <span class="swatch" style="background:#C6A66B" title="Dorado"></span>
+          <span class="swatch" style="background:#D8D0C4" title="Beige"></span>
+          <span class="swatch" style="background:#FFFFFF" title="Blanco"></span>
+        </div>
+
+        <p class="section__note">Tu comodidad y tu presencia son lo más importante.</p>
+      </div>
+    </section>
+
+    <!-- ─────────── 08 · GALERÍA ─────────── -->
+    <section class="section" data-reveal>
+      <div class="section__inner">
+        <p class="section__eyebrow">Momentos</p>
+        <h2 class="section__title">Su día especial</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+
+        <div class="gallery">
+          <figure class="gallery__item gallery__item--main">
+            <img src="assets/img/comunion-jardin.jpg" alt="Florencia en su Primera Comunión" loading="lazy">
+          </figure>
+          <figure class="gallery__item">
+            <img src="assets/img/comunion-iglesia.jpg" alt="Florencia en la capilla" loading="lazy" style="object-position: center 14%">
+          </figure>
+          <figure class="gallery__item">
+            <img src="assets/img/retrato-florencia.jpg" alt="Florencia, nuestra princesa de Dios" loading="lazy" style="object-position: center 16%">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── 09 · FORMULARIO + WHATSAPP ─────────── -->
+    <section class="section section--champagne" data-reveal>
+      <div class="section__inner section__inner--narrow">
+        <p class="section__eyebrow">Confirma tu asistencia</p>
+        <h2 class="section__title">Nos vemos pronto</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+
+        <p class="section__text">
+          Tu presencia es el mejor regalo. Llena el formulario y envíalo
+          por WhatsApp en un toque.
+        </p>
+
+        <form class="rsvp" id="rsvpForm" novalidate>
+          <div class="rsvp__field">
+            <label for="rsvpName">Nombre completo</label>
+            <input type="text" id="rsvpName" name="name" placeholder="Escribe tu nombre"
+                   autocomplete="name" aria-required="true">
+            <span class="rsvp__error" id="rsvpNameError" role="alert">Por favor escribe tu nombre</span>
+          </div>
+
+          <div class="rsvp__field">
+            <label for="rsvpAttend">¿Nos acompañarás?</label>
+            <select id="rsvpAttend" name="attend">
+              <option value="si">Sí, con gusto</option>
+              <option value="no">No podré asistir</option>
+            </select>
+          </div>
+
+          <div class="rsvp__field" id="rsvpGuestsField">
+            <label for="rsvpGuests">Número de personas</label>
+            <select id="rsvpGuests" name="guests">
+              <option value="1">1 persona</option>
+              <option value="2">2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+              <option value="5">5 o más</option>
+            </select>
+          </div>
+
+          <div class="rsvp__field">
+            <label for="rsvpMessage">Mensaje para Florencia <span class="rsvp__optional">(opcional)</span></label>
+            <textarea id="rsvpMessage" name="message" rows="3"
+                      placeholder="Un deseo, una bendición, unas palabras…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--solid rsvp__submit" id="whatsappBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="btn__icon">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.32-1.95 1.36-.5.04-.98.22-3.32-.7-2.79-1.1-4.56-3.96-4.7-4.15-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.24-.27.53-.34.7-.34h.5c.16 0 .38-.06.59.45.24.58.8 2 .87 2.15.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.37-.42.49-.14.14-.28.29-.12.57.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.55.73 1.81.86.27.14.44.2.51.32.07.11.07.64-.17 1.31z"/>
+            </svg>
+            Enviar por WhatsApp
+          </button>
+
+          <a class="rsvp__direct" id="whatsappDirect" href="#" target="_blank" rel="noopener noreferrer">
+            o escríbenos directo →
+          </a>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─────────── 10 · DESPEDIDA ─────────── -->
+    <section class="farewell" data-reveal>
+      <div class="farewell__inner">
+        <svg class="farewell__cross" viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M20 6v44M9 18h22"/>
+          <circle cx="20" cy="18" r="2.2" stroke-width="1"/>
+        </svg>
+
+        <p class="farewell__script">¡Gracias!</p>
+        <p class="farewell__text">
+          Será un honor compartir contigo este día de fe.
+          Tu presencia lo hará aún más especial.
+        </p>
+        <p class="farewell__sign">Con cariño, <em>Florencia</em></p>
+      </div>
+    </section>
+
+    <!-- ─────────── 11 · CRÉDITOS ─────────── -->
+    <footer class="credits" data-reveal>
+      <span class="credits__mono" aria-hidden="true">✦</span>
+      <p class="credits__line">Florencia · Primera Comunión</p>
+      <p class="credits__date">27 · 12 · 2026</p>
+      <p class="credits__sound">Toca el ícono de música para acompañarnos</p>
+    </footer>
+
+  </main>
+
+  <!-- ═══════════════════ CONTROL DE SONIDO ═══════════════════ -->
+  <button class="sound-toggle" id="soundToggle" aria-label="Activar o silenciar la música" hidden>
+    <svg class="sound-toggle__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/>
+    </svg>
+    <svg class="sound-toggle__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path d="M16 9l5 6M21 9l-5 6"/>
+    </svg>
+  </button>
+
+  <audio id="bgMusic" loop preload="auto" src="assets/audio/musica.mp3"></audio>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

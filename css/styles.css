@@ -1,0 +1,577 @@
+/* ═══════════════════════════════════════════════════════════════
+   ROYAL SACRED · GOLD EDITION
+   Sistema de diseño — Primera Comunión
+   Prototipo: Sobre + Portada (Misión 01/03)
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Paleta */
+  --ivory:        #F8F5ED;
+  --champagne:    #E9DFC9;
+  --gold:         #C6A66B;
+  --gold-light:   #E5C98F;
+  --beige:        #D8D0C4;
+  --white:        #FFFFFF;
+  --text:         #4A4235;
+  --title:        #8A7445;
+
+  /* Tipografía */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body:    "Montserrat", system-ui, sans-serif;
+  --font-script:  "Allura", cursive;
+
+  /* Motion */
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.is-locked { overflow: hidden; height: 100dvh; }
+
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; background: none; border: none; }
+
+/* ═══════════════════ 00 · PANTALLA DEL SOBRE ═══════════════════ */
+
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.6rem, 4vh, 2.6rem);
+  background:
+    radial-gradient(120% 70% at 50% 0%, #FFFCF4 0%, var(--ivory) 55%, #F1EADA 100%);
+  cursor: pointer;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.envelope-screen.is-open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-screen__eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  color: var(--title);
+  letter-spacing: 0.02em;
+}
+
+.envelope-screen__cta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--title);
+  animation: float-soft 2.8s ease-in-out infinite;
+}
+
+.envelope-screen__pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: seal-halo 2.2s ease-in-out infinite;
+}
+
+/* ── El sobre ─────────────────────────────────────────────────── */
+
+.envelope {
+  position: relative;
+  width: min(78vw, 330px);
+  aspect-ratio: 3 / 2.05;
+  perspective: 1400px;
+}
+
+/* Cuerpo opaco del sobre */
+.envelope__body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(160deg, #F4EDDD 0%, var(--champagne) 55%, #E2D6BC 100%);
+  border: 1px solid rgba(198, 166, 107, 0.55);
+  border-radius: 7px;
+  box-shadow:
+    0 22px 45px -18px rgba(138, 116, 69, 0.4),
+    inset 0 -34px 44px -34px rgba(138, 116, 69, 0.35);
+}
+
+/* Costuras internas (doradas, sutiles) */
+.envelope__body::before,
+.envelope__body::after {
+  content: "";
+  position: absolute;
+  top: 42%;
+  width: 68%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 166, 107, 0.5), transparent);
+}
+.envelope__body::before { left: -12%; transform: rotate(31deg); }
+.envelope__body::after  { right: -12%; transform: rotate(-31deg); }
+
+/* Solapa */
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, #F7F1E3 0%, var(--champagne) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 7px 7px 0 0;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.9s var(--ease-luxe) 0.15s;
+  filter: drop-shadow(0 6px 8px rgba(138, 116, 69, 0.18));
+}
+
+/* Borde dorado simulado en la solapa (línea en V) */
+.envelope__flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(198, 166, 107, 0.55) 50%, transparent calc(50% + 0.5px)) left bottom / 50.5% 100% no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - 0.5px), rgba(198, 166, 107, 0.55) 50%, transparent calc(50% + 0.5px)) right bottom / 50.5% 100% no-repeat;
+}
+
+/* Lacre con cruz */
+.envelope__seal {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  z-index: 4;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 32% 28%, var(--gold-light), var(--gold) 62%, #A9884F 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 6px 14px -4px rgba(138, 116, 69, 0.55),
+    0 0 0 4px rgba(248, 245, 237, 0.65);
+  transition: transform 0.35s var(--ease-luxe), opacity 0.35s ease;
+}
+
+.envelope__seal svg { width: 24px; height: 24px; }
+
+/* Tarjeta que emerge por detrás */
+.envelope__card {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 6%;
+  height: 88%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--white);
+  border: 1px solid rgba(198, 166, 107, 0.4);
+  border-radius: 5px;
+  box-shadow: 0 12px 26px -14px rgba(138, 116, 69, 0.4);
+  transform: translateY(4%);
+  transition: transform 1s var(--ease-luxe) 0.55s;
+}
+
+.envelope__card-cross { width: 22px; height: 30px; color: var(--gold); }
+
+.envelope__card-script {
+  font-family: var(--font-script);
+  font-size: 1.45rem;
+  color: var(--title);
+  line-height: 1;
+}
+
+.envelope__card-rule {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ── Animación de apertura ────────────────────────────────────── */
+
+.envelope-screen.is-opening .envelope__flap   { transform: rotateX(-180deg); }
+.envelope-screen.is-opening .envelope__seal   { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+.envelope-screen.is-opening .envelope__card   { transform: translateY(-135%); }
+.envelope-screen.is-opening [data-anim]       { opacity: 0; transform: translateY(-10px); transition: opacity 0.4s ease, transform 0.4s ease; }
+
+/* ═══════════════════ 01 · PORTADA ═══════════════════ */
+
+.cover {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(3rem, 8vh, 5.5rem) 1.4rem 2.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 65% at 50% 0%, #FFFCF5 0%, var(--ivory) 50%, #F2EBDB 100%);
+}
+
+/* Resplandor superior suave */
+.cover__glow {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  width: 130%;
+  height: 60%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(229, 201, 143, 0.32) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Grano sutil (textura editorial) */
+.cover__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* Destellos */
+.cover__sparkles span {
+  position: absolute;
+  background: var(--gold-light);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  opacity: 0;
+  animation: sparkle-pop 3.4s ease-in-out infinite;
+}
+
+.cover__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ── Ornamento: cruz con halo ─────────────────────────────────── */
+
+.cover__ornament {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
+}
+
+.cover__halo {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 201, 143, 0.4) 0%, transparent 70%);
+  animation: halo-breathe 5s ease-in-out infinite;
+}
+
+.cover__cross {
+  position: relative;
+  width: clamp(38px, 9vw, 46px);
+  color: var(--gold);
+  filter: drop-shadow(0 4px 10px rgba(198, 166, 107, 0.45));
+}
+
+/* ── Eyebrow ──────────────────────────────────────────────────── */
+
+.cover__eyebrow {
+  font-size: clamp(0.6rem, 2.2vw, 0.7rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--title);
+  margin-bottom: 0.9rem;
+}
+
+/* ── Nombre ───────────────────────────────────────────────────── */
+
+.cover__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 11vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: linear-gradient(
+    105deg,
+    var(--text) 0%, var(--text) 42%,
+    var(--gold-light) 50%,
+    var(--text) 58%, var(--text) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: name-sheen 7s ease-in-out 2s infinite;
+}
+
+.cover__name span { font-weight: 300; letter-spacing: 0.08em; }
+
+/* ── Línea caligráfica ────────────────────────────────────────── */
+
+.cover__script {
+  font-family: var(--font-script);
+  font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+  color: var(--title);
+  margin-top: 0.5rem;
+}
+
+/* ── Retrato arqueado ─────────────────────────────────────────── */
+
+.portrait {
+  margin-top: clamp(1.4rem, 4vh, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.portrait__arch {
+  position: relative;
+  width: clamp(230px, 62vw, 320px);
+  aspect-ratio: 3 / 3.9;
+}
+
+/* Marco exterior (arco) */
+.portrait__frame {
+  position: absolute;
+  inset: -9px;
+  border: 1px solid rgba(198, 166, 107, 0.75);
+  border-radius: 999px 999px 10px 10px;
+  pointer-events: none;
+}
+
+.portrait__frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(198, 166, 107, 0.3);
+  border-radius: 999px 999px 7px 7px;
+}
+
+/* Foto (placeholder elegante hasta insertar la real) */
+.portrait__photo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  background:
+    linear-gradient(180deg, #FBF8F0 0%, var(--champagne) 120%);
+  border: 1px solid rgba(198, 166, 107, 0.35);
+  border-radius: 999px 999px 8px 8px;
+  overflow: hidden;
+  box-shadow: 0 26px 50px -26px rgba(138, 116, 69, 0.45);
+}
+
+/* Cuando entre la foto real: <img> cubre todo y este contenido se oculta */
+.portrait__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait__watermark {
+  width: 40px;
+  color: rgba(198, 166, 107, 0.55);
+}
+
+.portrait__hint {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(138, 116, 69, 0.65);
+}
+
+.portrait__caption {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  color: var(--title);
+}
+
+/* ── Fecha ────────────────────────────────────────────────────── */
+
+.cover__date {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(1.3rem, 3.5vh, 1.9rem);
+  font-size: clamp(0.62rem, 2.4vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cover__date-rule {
+  width: clamp(28px, 8vw, 54px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.cover__date-rule:last-child { transform: scaleX(-1); }
+
+/* ── Indicador de scroll ──────────────────────────────────────── */
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: clamp(1.6rem, 5vh, 2.6rem);
+  color: var(--title);
+  animation: float-soft 2.6s ease-in-out infinite;
+}
+
+.scroll-cue span {
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.scroll-cue svg { width: 15px; height: 10px; }
+
+/* Nombre en una sola línea (sin apellidos) */
+.cover__name--solo {
+  font-size: clamp(3.2rem, 15vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════ CONTROL DE SONIDO ═══════════════════ */
+
+.sound-toggle {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(198, 166, 107, 0.6);
+  border-radius: 50%;
+  color: var(--title);
+  box-shadow: 0 10px 22px -12px rgba(138, 116, 69, 0.5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease 0.4s, transform 0.5s var(--ease-luxe) 0.4s, background 0.25s;
+}
+
+.sound-toggle.is-visible { opacity: 1; transform: translateY(0); }
+.sound-toggle:hover { background: var(--white); }
+.sound-toggle svg { width: 21px; height: 21px; }
+.sound-toggle .sound-toggle__on  { display: none; }
+.sound-toggle.is-playing .sound-toggle__on  { display: block; }
+.sound-toggle.is-playing .sound-toggle__off { display: none; }
+
+/* ═══════════════════ ENTRADA ESCALONADA DE LA PORTADA ═══════════════════ */
+
+[data-stage] {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+body.is-revealed [data-stage] {
+  animation: rise-in 1.05s var(--ease-luxe) forwards;
+}
+body.is-revealed [data-stage="1"] { animation-delay: 0.10s; }
+body.is-revealed [data-stage="2"] { animation-delay: 0.25s; }
+body.is-revealed [data-stage="3"] { animation-delay: 0.40s; }
+body.is-revealed [data-stage="4"] { animation-delay: 0.58s; }
+body.is-revealed [data-stage="5"] { animation-delay: 0.74s; }
+body.is-revealed [data-stage="6"] { animation-delay: 0.92s; }
+body.is-revealed [data-stage="7"] { animation-delay: 1.15s; }
+
+/* ═══════════════════ KEYFRAMES ═══════════════════ */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes name-sheen {
+  0%, 12%   { background-position: 130% 0; }
+  45%, 100% { background-position: -30% 0; }
+}
+
+@keyframes sparkle-pop {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  35%      { opacity: 0.9; transform: scale(1) rotate(20deg); }
+  65%      { opacity: 0; transform: scale(0.55) rotate(40deg); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes halo-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes seal-halo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 166, 107, 0.5); }
+  60%      { box-shadow: 0 0 0 9px rgba(198, 166, 107, 0); }
+}
+
+/* ═══════════════════ RESPONSIVE ═══════════════════ */
+
+@media (min-width: 640px) {
+  .cover { padding-top: clamp(3.5rem, 9vh, 6rem); }
+  .roadmap__list li { padding: 0.5rem 1.15rem; }
+}
+
+/* ═══════════════════ MOVIMIENTO REDUCIDO ═══════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-stage] { opacity: 1; transform: none; }
+}
